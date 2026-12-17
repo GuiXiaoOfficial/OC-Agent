@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="studio" content="__TOKEN__">
+<title>OC-Agent Studio · 本地创作</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M4 13 18 4l14 9-14 9Z" fill="#7fe4c6"/><path d="m4 19 14 9 14-9M4 25l14 9 14-9" stroke="#7fe4c6" stroke-width="2.3"/></svg>OC-Agent <span>Studio</span><small>V2</small></div>
+<nav><button id="home" class="selected">创作工作台</button><button id="library">模型与 LoRA</button><button id="history">任务与历史 <b id="count">0</b></button></nav>
+<div id="health">正在连接本地引擎…</div></header>
+<main>
+<aside id="left">
+<div class="switch"><button class="selected" id="txt">文生图</button><button id="img">图生图</button></div>
+<div class="row"><label for="checkpoint">基础模型</label><button class="link" id="pick">浏览模型 ↗</button></div>
+<select id="checkpoint" aria-label="基础模型"></select>
+<div class="row"><h3>LoRA <small id="arch"></small></h3><button id="add" class="link">＋ 添加</button></div>
+<div id="layers"></div>
+<div class="row"><select aria-label="组合预设" id="combos"></select><button id="saveCombo">保存组合</button></div>
+<div class="row"><label for="positive">正向提示词</label><button class="link" id="templates">常用提示词</button></div>
+<textarea spellcheck="false" id="positive" rows="7" maxlength="6000"></textarea>
+<div class="row"><label for="negative">反向提示词</label><button class="link" id="saveText">保存模板</button></div>
+<textarea spellcheck="false" id="negative" rows="4" maxlength="6000"></textarea>
+</aside>
+<section id="stage">
+<div class="bar"><h3>画布预览</h3><span class="muted" id="ratio"></span><button id="zoom" hidden>查看原图 ↗</button></div>
+<div id="canvas">
+<div id="empty"><svg width="200" height="155" viewBox="0 0 200 155" fill="none" aria-hidden="true">
+<defs><linearGradient id="glow" x2="0" y2="1"><stop stop-color="#81efcf" stop-opacity=".23"/><stop offset="1" stop-color="#81efcf" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="100" cy="114" rx="92" ry="33" stroke="#385453" stroke-dasharray="3 5"/>
+<path d="M20 108 100 70l80 38-80 38Z" fill="#182d30" stroke="#3d726b"/>
+<path d="M20 89 100 51l80 38-80 38Z" fill="#20373a" stroke="#56877c"/>
+<path d="M20 70 100 32l80 38-80 38Z" fill="url(#glow)" stroke="#87dcc4" stroke-width="1.5"/>
+<path d="m46 82 45-43 17 27 17-13 29 29-54 26Z" fill="#427c72" stroke="#8cd9c7"/>
+<circle cx="126" cy="31" r="10" fill="#a7ead9"/><path d="M55 20v18m-9-9h18m96 9v12m-6-6h12" stroke="#8cd9c7" stroke-width="2"/></svg>
+<h2 id="emptyTitle">准备好第一张作品</h2><p id="emptyText">调整两侧参数，预检后核对生成方案。</p></div>
+<div id="pictures" hidden></div>
+</div>
+<div class="bar" id="sourceBar" hidden><label class="upload">＋ 上传 PNG<input id="file" type="file" accept="image/png"></label><button id="sample">载入测试图</button><span id="sourceHint" class="muted">保留原始字节</span></div>
+<div class="bar" id="actions" hidden><button id="reuse">继续图生图</button><button id="compare">与原图对照</button><button id="previous">上一张</button><button id="next">下一张</button></div>
+<div class="tray"><div class="row"><h3>最近任务</h3><button class="link" id="all">全部历史 ↗</button></div><div id="recent">尚无任务</div></div>
+</section>
+<aside id="right">
+<div class="row"><h3>生成参数</h3><button id="reset" class="link">恢复默认</button></div>
+<div class="row"><label>画面尺寸</label><button class="link" id="swap">交换宽高 ⇄</button></div>
+<div class="grid"><label>宽度 px<input type="number" id="width" min="256" max="1536" step="8"></label><label>高度 px<input type="number" id="height" min="256" max="1536" step="8"></label></div>
+<div class="sizes"><button data-size="832,1216">竖幅</button><button data-size="1024,1024">方形</button><button data-size="1216,832">横幅</button></div>
+<div class="row"><label for="seed">随机种子 · Seed</label><label class="check"><input type="checkbox" id="random">随机</label></div>
+<input type="number" id="seed" min="0" max="9007199254740991">
+<div class="grid"><label>采样步数<input type="number" id="steps" min="1" max="80"></label><label>提示强度 CFG<input id="cfg" type="number" min=".1" max="30" step=".1"></label></div>
+<label id="noise" hidden>降噪强度 · Denoise<input id="denoise" type="number" min=".01" max="1" step=".01"></label>
+<label id="cropRow" class="check" hidden><input type="checkbox" id="crop">比例不同时允许等比居中裁切</label>
+<details id="advanced"><summary>高级采样设置</summary><label>采样器<select id="sampler"></select></label><label>调度器<select id="scheduler"></select></label><label>批量张数<input type="number" id="batch" min="1" max="4"></label></details>
+<div class="bottom"><div id="device"></div><div id="notice" role="status">预检只读核对绘世，不提交 GPU。</div>
+<button class="primary" id="prepare" disabled>预检并查看方案 →</button></div>
+</aside></main>
+<dialog id="dialog"><div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">✕</button></div><div id="content"></div><div id="dialogError" role="alert"></div></dialog>
+</body></html>

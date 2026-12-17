@@ -1,0 +1,80 @@
+{
+  "name": "原创 OC",
+  "version": "视觉源 V0.2 · I1-1200 / E1-3000 / White-1500",
+  "identity": "沿用冻结母版，未补设姓名、年龄或背景故事。",
+  "face": "面部轮廓、五官间距及二次元画风按 V0.2 正脸与头部三视图。",
+  "hair": "主体银白，柔和淡粉发尾。前发至胸口，后发约到肩胛骨，自然分层。",
+  "eyes": "蓝灰瞳",
+  "proportions": "头身与肢体比例参照三视图，不镜像。",
+  "accessories": "角色自身左侧编发和大型黑色缎带。相机与黑斜挎包单独选用。",
+  "black": "黑色宽松短外套、白色高领褶边衬衫、细黑领结、不对称层叠短裙、深色丝袜、黑色及膝厚底长靴。腿环与吊牌在历史规则中有差异，按 V0.2 黑套原图核对。对照 Prompt 保留原词。",
+  "white": "白色麻花开衫、褶边内搭、颈部白褶边、浅灰白格纹层叠短裙、黑腰带、白袜、白色厚底短靴。服装唯一黑蝴蝶结在黑颈环正前中央。",
+  "recommended": "Illustrious XL v1.0 · 832 × 1216 · Euler / normal · 28 步 · CFG 5",
+  "presets": [
+    [
+      "自由创作",
+      []
+    ],
+    [
+      "仅身份",
+      [
+        [
+          "identity",
+          0.8
+        ]
+      ]
+    ],
+    [
+      "黑套",
+      [
+        [
+          "identity",
+          0.8
+        ],
+        [
+          "black",
+          0.85
+        ]
+      ]
+    ],
+    [
+      "白套",
+      [
+        [
+          "identity",
+          0.8
+        ],
+        [
+          "white",
+          0.85
+        ]
+      ]
+    ],
+    [
+      "自定义服装",
+      [
+        [
+          "identity",
+          0.8
+        ]
+      ]
+    ],
+    [
+      "自定义 LoRA",
+      null
+    ]
+  ],
+  "tags": {
+    "身份": "ocv01girl, solo, one adult woman, silver-white layered hair, pale pink tips, blue-gray eyes, single braid and large black satin hair ribbon on her own left",
+    "黑套": "black_outfit, loose cropped black jacket, white high-neck ruffle blouse and slim black necktie, asymmetric layered black skirt, dark tights, white thigh garter, black knee-high platform boots",
+    "白套": "white_outfit, white cable-knit cardigan, white ruffled neckline, single small black bow centered on black choker, light gray plaid layered skirt, black belt, white socks, white platform ankle boots",
+    "姿态": "standing naturally",
+    "表情": "gentle smile",
+    "场景": "bookstore window",
+    "光照": "soft daylight",
+    "构图": "full body, feet fully visible",
+    "画风": "anime illustration, clean line art",
+    "相机": "holding a camera",
+    "斜挎包": "black crossbody bag"
+  }
+}

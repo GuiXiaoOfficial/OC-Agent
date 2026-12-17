@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="studio" content="__TOKEN__">
+<title>OC-Agent Studio · 本地创作</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editor.css"><link rel="stylesheet" href="/comic.css">
+<script defer src="/app.js"></script><script defer src="/editor.js"></script><script defer src="/comic.js"></script><script defer src="/studio.js"></script></head>
+<body>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M4 13 18 4l14 9-14 9Z" fill="#7fe4c6"/><path d="m4 19 14 9 14-9M4 25l14 9 14-9" stroke="#7fe4c6" stroke-width="2.3"/></svg>OC-Agent <span>Studio</span><small>V2</small></div>
+<nav><button id="home" data-page="work" class="selected">创作工作台</button><button data-page="editor">图像编辑</button><button id="profile">角色档案</button><button data-page="assets">资产库</button><button data-page="comic">漫画工作室</button><button id="history">生成历史 <b id="count">0</b></button><button id="library">模型管理</button><button id="system">设置</button></nav>
+<div id="health">正在连接本地引擎…</div></header>
+<main id="work">
+<aside id="left">
+<div class="switch"><button class="selected" id="txt">文生图</button><button id="img">图生图</button></div>
+<div class="row"><select id="preset" aria-label="选择角色预设"></select><button id="groups">标签分组</button></div>
+<div class="row"><label for="checkpoint">基础模型</label><button class="link" id="pick">浏览模型 ↗</button></div>
+<select id="checkpoint" aria-label="基础模型"></select>
+<div class="row"><h3>LoRA <small id="arch"></small></h3><button id="add" class="link">＋ 添加</button></div>
+<div id="layers"></div>
+<div class="row"><select aria-label="组合预设" id="combos"></select><button id="saveCombo">保存组合</button></div>
+<div class="row"><label for="positive">正向提示词</label><button class="link" id="templates">常用提示词</button></div>
+<textarea spellcheck="false" id="positive" rows="7" maxlength="6000"></textarea>
+<div class="row"><label for="negative">反向提示词</label><button class="link" id="saveText">保存模板</button></div>
+<textarea spellcheck="false" id="negative" rows="4" maxlength="6000"></textarea>
+</aside>
+<section id="stage">
+<div class="bar"><h3>画布预览</h3><span class="muted" id="ratio"></span><button id="zoom" hidden>查看原图 ↗</button></div>
+<div id="canvas">
+<div id="empty"><svg width="200" height="155" viewBox="0 0 200 155" fill="none" aria-hidden="true">
+<defs><linearGradient id="glow" x2="0" y2="1"><stop stop-color="#81efcf" stop-opacity=".23"/><stop offset="1" stop-color="#81efcf" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="100" cy="114" rx="92" ry="33" stroke="#385453" stroke-dasharray="3 5"/>
+<path d="M20 108 100 70l80 38-80 38Z" fill="#182d30" stroke="#3d726b"/>
+<path d="M20 89 100 51l80 38-80 38Z" fill="#20373a" stroke="#56877c"/>
+<path d="M20 70 100 32l80 38-80 38Z" fill="url(#glow)" stroke="#87dcc4" stroke-width="1.5"/>
+<path d="m46 82 45-43 17 27 17-13 29 29-54 26Z" fill="#427c72" stroke="#8cd9c7"/>
+<circle cx="126" cy="31" r="10" fill="#a7ead9"/><path d="M55 20v18m-9-9h18m96 9v12m-6-6h12" stroke="#8cd9c7" stroke-width="2"/></svg>
+<h2 id="emptyTitle">准备好第一张作品</h2><p id="emptyText">调整两侧参数，点击「生成」自动检查资源。</p></div>
+<div id="pictures" hidden></div>
+</div>
+<div class="bar" id="sourceBar" hidden><label class="upload">＋ 上传 PNG<input id="file" type="file" accept="image/png"></label><button id="sample">载入测试图</button><span id="sourceHint" class="muted">保留原始字节</span></div>
+<div class="bar" id="actions" hidden><button id="reuse">继续图生图</button><button id="paint">局部编辑 / 放大</button><button id="compare">与原图对照</button><button id="previous">上一张</button><button id="next">下一张</button></div>
+<div class="tray"><div class="row"><h3>最近任务</h3><button class="link" id="all">全部历史 ↗</button></div><div id="recent">尚无任务</div></div>
+</section>
+<aside id="right">
+<div class="row"><h3>生成参数</h3><button id="reset" class="link">恢复默认</button></div>
+<div class="row"><label>画面尺寸</label><button class="link" id="swap">交换宽高 ⇄</button></div>
+<div class="grid"><label>宽度 px<input type="number" id="width" min="256" max="1536" step="8"></label><label>高度 px<input type="number" id="height" min="256" max="1536" step="8"></label></div>
+<div class="sizes"><button data-size="832,1216">竖幅</button><button data-size="1024,1024">方形</button><button data-size="1216,832">横幅</button></div>
+<div class="row"><label for="seed">随机种子 · Seed</label><label class="check"><input type="checkbox" id="random">随机</label></div>
+<input type="number" id="seed" min="0" max="9007199254740991">
+<div class="grid"><label>采样步数<input type="number" id="steps" min="1" max="80"></label><label>提示强度 CFG<input id="cfg" type="number" min=".1" max="30" step=".1"></label></div>
+<label id="noise" hidden>降噪强度 · Denoise<input id="denoise" type="number" min=".01" max="1" step=".01"></label>
+<div id="cropRow" hidden><label class="check"><input type="checkbox" id="crop">允许等比居中裁切</label><label class="check"><input type="checkbox" id="pad">等比补灰边</label>
+<select id="finish" aria-label="处理方式"><option value="">常规采样</option><option value="tile" disabled>分块重采样 · 本版未实测，暂不可用</option><option value="detail">选区 Detailer · 需蒙版</option></select>
+<button id="clearMask" hidden>移除局部选区</button></div>
+<div id="controls"></div>
+<div class="row"><select id="params" aria-label="保存的参数"></select><button id="saveParams">保存参数</button></div>
+<details id="advanced"><summary>高级采样设置</summary><label>采样器<select id="sampler"></select></label><label>调度器<select id="scheduler"></select></label><label>批量张数<input type="number" id="batch" min="1" max="4"></label></details>
+<div class="bottom"><div id="device"></div><div id="notice" role="status">首次生成需在 Windows 窗口确认。</div>
+<div class="create"><button id="prepare" disabled>查看生成方案</button><button class="primary" id="generate" disabled>生成</button></div></div>
+</aside></main>
+<section id="editor" hidden></section><section id="comic" hidden></section>
+<section id="assets" hidden><div class="row"><h2>素材资产库</h2><input type="search" id="searchAsset" placeholder="名称、标签、任务、父图、提示词或摘要"><select id="category"></select><button id="diff">对照两张</button></div><p id="warnings"></p><div id="gallery"></div></section>
+<div id="toast" hidden role="alert"></div>
+<dialog id="dialog"><div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">✕</button></div><div id="content"></div><div id="dialogError" role="alert"></div></dialog>
+</body></html>
