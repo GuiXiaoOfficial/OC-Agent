@@ -1,0 +1,36 @@
+[submodule "vendor/ComfyUI"]
+	path = vendor/ComfyUI
+	url = https://github.com/Comfy-Org/ComfyUI.git
+[submodule "vendor/comfyui-nodes/comfyui_controlnet_aux"]
+	path = vendor/comfyui-nodes/comfyui_controlnet_aux
+	url = https://github.com/Fannovel16/comfyui_controlnet_aux.git
+[submodule "vendor/comfyui-nodes/ComfyUI_Custom_Nodes_AlekPet"]
+	path = vendor/comfyui-nodes/ComfyUI_Custom_Nodes_AlekPet
+	url = https://github.com/AlekPet/ComfyUI_Custom_Nodes_AlekPet.git
+[submodule "vendor/comfyui-nodes/ComfyUI_IPAdapter_plus"]
+	path = vendor/comfyui-nodes/ComfyUI_IPAdapter_plus
+	url = https://github.com/cubiq/ComfyUI_IPAdapter_plus.git
+[submodule "vendor/comfyui-nodes/ComfyUI_UltimateSDUpscale"]
+	path = vendor/comfyui-nodes/ComfyUI_UltimateSDUpscale
+	url = https://github.com/ssitu/ComfyUI_UltimateSDUpscale.git
+[submodule "vendor/comfyui-nodes/ComfyUI-GGUF"]
+	path = vendor/comfyui-nodes/ComfyUI-GGUF
+	url = https://github.com/city96/ComfyUI-GGUF.git
+[submodule "vendor/comfyui-nodes/ComfyUI-Impact-Pack"]
+	path = vendor/comfyui-nodes/ComfyUI-Impact-Pack
+	url = https://github.com/ltdrdata/ComfyUI-Impact-Pack.git
+[submodule "vendor/comfyui-nodes/ComfyUI-LTXVideo"]
+	path = vendor/comfyui-nodes/ComfyUI-LTXVideo
+	url = https://github.com/Lightricks/ComfyUI-LTXVideo.git
+[submodule "vendor/comfyui-nodes/ComfyUI-Manager"]
+	path = vendor/comfyui-nodes/ComfyUI-Manager
+	url = https://github.com/Comfy-Org/ComfyUI-Manager.git
+[submodule "vendor/comfyui-nodes/ComfyUI-RMBG"]
+	path = vendor/comfyui-nodes/ComfyUI-RMBG
+	url = https://github.com/1038lab/ComfyUI-RMBG.git
+[submodule "vendor/comfyui-nodes/ComfyUI-VideoHelperSuite"]
+	path = vendor/comfyui-nodes/ComfyUI-VideoHelperSuite
+	url = https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git
+[submodule "vendor/comfyui-nodes/ComfyUI-WanVideoWrapper"]
+	path = vendor/comfyui-nodes/ComfyUI-WanVideoWrapper
+	url = https://github.com/kijai/ComfyUI-WanVideoWrapper.git

@@ -2,6 +2,8 @@
 
 ## 1. 环境与本地资源
 
+本机核心及节点版本可按 [ComfyUI 源码快照](../comfyui/README.md) 获取。
+
 | 项目 | 当前 RC2 的要求 |
 | --- | --- |
 | Windows | 在原工作站为 Windows 11；用同一个 Windows 用户启动 Studio 和 Chrome。Chrome 默认在 `C:\Program Files\Google\Chrome\Application\chrome.exe`，本机生成会核对浏览器进程。 |

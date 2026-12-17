@@ -27,6 +27,8 @@ OC-Agent 是本机 ComfyUI 的创作工作台。在同一页里选模型、写�
 
 ## 克隆、恢复与排障
 
+[获取本机 ComfyUI 0.42.1 及节点的固定版本](comfyui/README.md)。
+
 ```powershell
 git clone https://github.com/GuiXiaoOfficial/OC-Agent.git OC-Agent-code
 ```

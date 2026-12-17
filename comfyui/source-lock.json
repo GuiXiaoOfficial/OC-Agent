@@ -1,0 +1,100 @@
+{
+  "version": "0.42.1",
+  "distribution": "ComfyUI-aki-v3.2 (launcher and Python binaries not included)",
+  "python": "3.13.11",
+  "torch": "2.13.0+cu130",
+  "frontend": "1.55.18",
+  "workflow_templates": "0.11.89",
+  "embedded_docs": "0.5.14",
+  "repositories": [
+    {
+      "name": "ComfyUI",
+      "upstream": "https://github.com/Comfy-Org/ComfyUI",
+      "commit": "63be2f9b82ad0dac88a7ceaa28a9cf3154125a18",
+      "path": "vendor/ComfyUI"
+    },
+    {
+      "name": "comfyui_controlnet_aux",
+      "upstream": "https://github.com/Fannovel16/comfyui_controlnet_aux",
+      "commit": "e8b689a513c3e6b63edc44066560ca5919c0576e",
+      "path": "vendor/comfyui-nodes/comfyui_controlnet_aux"
+    },
+    {
+      "name": "ComfyUI_Custom_Nodes_AlekPet",
+      "upstream": "https://github.com/AlekPet/ComfyUI_Custom_Nodes_AlekPet",
+      "commit": "4cdc78a09392a46ce114a1047c4968da7e9635f8",
+      "path": "vendor/comfyui-nodes/ComfyUI_Custom_Nodes_AlekPet"
+    },
+    {
+      "name": "ComfyUI_IPAdapter_plus",
+      "upstream": "https://github.com/cubiq/ComfyUI_IPAdapter_plus",
+      "commit": "a0f451a5113cf9becb0847b92884cb10cbdec0ef",
+      "path": "vendor/comfyui-nodes/ComfyUI_IPAdapter_plus"
+    },
+    {
+      "name": "ComfyUI_UltimateSDUpscale",
+      "upstream": "https://github.com/ssitu/ComfyUI_UltimateSDUpscale",
+      "commit": "a5547db9e1d07d3318bb21e9e9c474f4c1e9c8df",
+      "path": "vendor/comfyui-nodes/ComfyUI_UltimateSDUpscale"
+    },
+    {
+      "name": "ComfyUI-GGUF",
+      "upstream": "https://github.com/city96/ComfyUI-GGUF",
+      "commit": "6ea2651e7df66d7585f6ffee804b20e92fb38b8a",
+      "path": "vendor/comfyui-nodes/ComfyUI-GGUF"
+    },
+    {
+      "name": "ComfyUI-Impact-Pack",
+      "upstream": "https://github.com/ltdrdata/ComfyUI-Impact-Pack",
+      "commit": "429d0159ad429e64d2b3916e6e7be9c22d025c3c",
+      "path": "vendor/comfyui-nodes/ComfyUI-Impact-Pack"
+    },
+    {
+      "name": "ComfyUI-LTXVideo",
+      "upstream": "https://github.com/Lightricks/ComfyUI-LTXVideo",
+      "commit": "3b9c5cde4700917074823d45e25401d81049f8fc",
+      "path": "vendor/comfyui-nodes/ComfyUI-LTXVideo"
+    },
+    {
+      "name": "ComfyUI-Manager",
+      "upstream": "https://github.com/Comfy-Org/ComfyUI-Manager",
+      "commit": "69a6256e54897e35729a8ac5911f7ccad84cc4c0",
+      "path": "vendor/comfyui-nodes/ComfyUI-Manager"
+    },
+    {
+      "name": "ComfyUI-RMBG",
+      "upstream": "https://github.com/1038lab/ComfyUI-RMBG",
+      "commit": "9edb2bec390091fb9b7fb3d68a64a7af713ea2fc",
+      "path": "vendor/comfyui-nodes/ComfyUI-RMBG"
+    },
+    {
+      "name": "ComfyUI-VideoHelperSuite",
+      "upstream": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite",
+      "commit": "4ee72c065db22c9d96c2427954dc69e7b908444b",
+      "path": "vendor/comfyui-nodes/ComfyUI-VideoHelperSuite"
+    },
+    {
+      "name": "ComfyUI-WanVideoWrapper",
+      "upstream": "https://github.com/kijai/ComfyUI-WanVideoWrapper",
+      "commit": "088128b224242e110d3906c6750e9a3a348a659b",
+      "path": "vendor/comfyui-nodes/ComfyUI-WanVideoWrapper"
+    }
+  ],
+  "verified_files": [
+    {
+      "path": "custom_nodes/websocket_image_save.py",
+      "sha256": "0b66b69eb7dab007d55bf63c5bd0f1343dcfbc2f5a350983f906ba2cd3dd5d23",
+      "windows_copy": "comfyui/windows-crlf/websocket_image_save.py"
+    },
+    {
+      "path": "custom_nodes/ComfyUI-VideoHelperSuite/videohelpersuite/load_images_nodes.py",
+      "sha256": "a43854754a334fea1ece1a013155a572a654cd244cf01dc69330054d7be59304",
+      "windows_copy": "comfyui/windows-crlf/load_images_nodes.py"
+    },
+    {
+      "path": "custom_nodes/ComfyUI-VideoHelperSuite/videohelpersuite/utils.py",
+      "sha256": "e43b3df369c54c579531d4693ea5ce997c6cbd8619c52ec2b39468a9c3d22c4d",
+      "windows_copy": "comfyui/windows-crlf/utils.py"
+    }
+  ]
+}
